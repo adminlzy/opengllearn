@@ -8,3 +8,7 @@ find_package(glfw3 REQUIRED)
 add_executable(glplayer src/main.cpp)
 
 target_link_libraries(glplayer PRIVATE glfw "-framework OpenGL")
+
+if(APPLE)
+    target_compile_definitions(glplayer PRIVATE GL_SILENCE_DEPRECATION)
+endif()
